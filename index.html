@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Al Jana Trading & Services — company formation and business support in Qatar.">
 <title>Al Jana Trading & Services | Business Solutions Qatar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#123B70;--orange:#FF6B1A;--green:#123B70;--ink:#263342;--muted:#66727c;--cream:#FFFFFF;--sand:#FFF3EC;--mint:#EAF1FF;--coral:#FFE9DE;--blue:#EAF1FF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--cream)}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
@@ -14,7 +17,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.98);backdro
 .hero-grid{display:grid;grid-template-columns: .88fr 1.12fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}.eyebrow:before{content:"";width:26px;height:3px;background:var(--orange);border-radius:5px} .hero .eyebrow{font-size:14px}
 h1{font-size:clamp(38px,5vw,66px);line-height:1.05;letter-spacing:-2px;color:var(--navy);margin:18px 0}.hero p{font-size:18px;line-height:1.7;color:#46566B;max-width:520px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}.btn.secondary{background:var(--navy);color:#fff;box-shadow:none}.hero-photo{position:relative}.hero-photo img{width:100%;height:430px;object-fit:cover;border-radius:30px 110px 30px 30px;box-shadow:0 24px 55px #1769FF20}
 .trust{padding:24px 0;background:var(--navy);color:#000000}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center}.stat strong{display:block;font-size:25px;color:#000000}.stat span{font-size:12px;color:#000000;opacity:1}
-section{padding:78px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 38px}.section-head .eyebrow{justify-content:center}.section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.12;color:var(--navy);margin:14px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}
+section{padding:78px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 38px}.section-head .eyebrow{justify-content:center}.section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.12;color:var(--navy);margin:14px 0}
+.services-heading{font-family:"Playfair Display",Georgia,serif;font-weight:800}.services-heading span{color:var(--orange);font-style:italic;font-weight:700}.section-head p{color:var(--muted);line-height:1.7;margin:0}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.service{background:#FFFFFF;border:1px solid #E1E9F5;border-radius:22px;overflow:hidden;transition:.25s;box-shadow:0 8px 25px #1769FF10}.service:hover{transform:translateY(-5px);box-shadow:0 16px 35px #1769FF20}.service img{width:100%;height:155px;object-fit:cover;display:block}.service-body{padding:17px}.service h3{color:var(--navy);font-size:21px;margin:0 0 7px}.service p{color:var(--muted);line-height:1.5;margin:0 0 10px}.learn{font-weight:800;color:#E85B12;font-size:14px}
 .about{background:var(--mint)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.about-photo{width:100%;height:400px;object-fit:cover;border-radius:28px 28px 100px 28px}.company-identity{margin:13px 0 17px}.company-name{font-size:22px;font-weight:800;color:var(--navy);line-height:1.3}.company-name-ar{font-size:22px;font-weight:800;color:var(--navy);line-height:1.45;text-align:left}.about h2{font-size:clamp(30px,4vw,43px);color:var(--navy);line-height:1.1}.about p{color:#52627A;line-height:1.75}.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.tick{background:#F4F7FF;border-radius:14px;padding:14px;font-weight:700;color:var(--green)}
 .process{background:var(--sand)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:#FFFFFF;border-radius:20px;padding:26px;border:1px solid #DCE6F7}.num{font-size:34px;font-weight:900;color:var(--orange)}.step h3{color:var(--navy);margin:8px 0}.step p{color:var(--muted);line-height:1.6;margin:0}
@@ -111,7 +115,7 @@ footer .foot p{color:#fff!important;opacity:1}
 
 
 /* Private staff review access */
-.footer-brandline{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:48px}.staff-access-btn{display:block;position:static;z-index:80;width:22px;height:22px;margin:2px 0 0;padding:0;border:1px solid #0b2546;border-radius:4px;background:#123B70;color:#fff;font-size:11px;line-height:1;box-shadow:0 2px 6px #0003;cursor:pointer;opacity:.92}
+.footer-brandline{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:48px}.staff-access-btn{display:none;position:fixed;right:22px;top:18px;bottom:auto;z-index:9999;width:38px;height:38px;margin:0;padding:0;border:1px solid #0b2546;border-radius:7px;background:#123B70;color:#fff;font-size:16px;line-height:1;box-shadow:0 3px 12px #0004;cursor:pointer;opacity:.96}
 .staff-access-btn:hover,.staff-access-btn:focus{background:#0b2546;opacity:1;outline:2px solid #ff6b1a;outline-offset:2px}
 .review-cta .btn{font-weight:400}
 .staff-modal-backdrop{position:fixed;inset:0;z-index:100;background:#071629a8;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -131,8 +135,72 @@ footer .foot p{color:#fff!important;opacity:1}
 .pending-review .approve{background:#16804a}
 .pending-review .reject{background:#9b2c2c}
 .pending-review-meta{font-size:12px;color:#66727c;margin-top:5px}
-@media(max-width:560px){.staff-access-btn{width:20px;height:20px}.staff-login-card{padding:20px}}
+@media(max-width:560px){.staff-access-btn{width:36px;height:36px;right:14px;top:14px;bottom:auto}.staff-login-card{padding:20px}}
 
+
+/* Version H: direct video upload, 12 companies per slider, maximum 5 sliders */
+.public-feature{padding:48px 0;background:#f4f7ff}
+.public-feature .section-head{margin-bottom:24px}
+.client-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.client-slider-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.client-slider-controls button{border:0;border-radius:999px;padding:10px 18px;background:#123B70;color:#fff;font-weight:700;cursor:pointer}
+.client-slider-controls button:disabled{opacity:.4;cursor:not-allowed}
+.client-slider-count{font-size:14px;font-weight:700;color:var(--navy);min-width:54px;text-align:center}
+.public-client{background:#fff;border:1px solid #dce6f7;border-radius:16px;padding:18px;text-align:center;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.public-client img{max-width:100%;width:100px;height:65px;object-fit:contain}
+.public-client strong{color:var(--navy)}
+.video-frame{width:min(850px,100%);margin:0 auto;aspect-ratio:16/9;background:#e7edf7;border-radius:20px;overflow:hidden;box-shadow:0 12px 32px #123b7018}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#52627a;text-align:center;padding:20px}
+.public-social{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;flex-wrap:nowrap}
+.public-social a{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;background:#fff;border:1px solid #dce6f7;border-radius:999px;padding:11px 18px;font-weight:700;color:var(--navy)}
+.social-icon{width:30px;height:30px;flex:0 0 30px;display:inline-flex;align-items:center;justify-content:center;color:#fff;border-radius:50%;font-weight:800;font-family:Arial,sans-serif;font-size:23px;line-height:1}.social-icon.facebook{background:#1877F2}.social-icon.instagram{background:linear-gradient(45deg,#FEDA75 0%,#FA7E1E 25%,#D62976 55%,#962FBF 78%,#4F5BD5 100%)}.social-icon.instagram svg{width:19px;height:19px;display:block;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.public-social{gap:8px}.public-social a{padding:9px 12px;font-size:13px}}
+.admin-feature{margin-top:24px;padding:20px;background:#fff;border:1px solid #dce6f7;border-radius:14px}
+.admin-feature h4{margin:0 0 12px;color:var(--navy)}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-feature label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px}
+.admin-feature input,.admin-feature textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
+.admin-feature textarea{min-height:72px}
+.admin-feature button{border:0;border-radius:8px;padding:10px 14px;background:#123B70;color:#fff;cursor:pointer;margin:8px 7px 0 0}
+.admin-feature button.delete{background:#9b2c2c}
+.admin-client-row{display:flex;align-items:center;gap:12px;padding:10px;background:#f4f7fb;border-radius:10px;margin:8px 0}
+.admin-client-row img{width:54px;height:44px;object-fit:contain;background:white;border-radius:6px}
+.admin-client-row .client-meta{flex:1;min-width:0}
+.admin-note{font-size:12px;color:#66727c;line-height:1.5}
+@media(max-width:700px){.client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.client-grid{grid-template-columns:1fr 1fr}.public-client{padding:12px;min-height:125px}}
+
+.video-frame video{width:100%;height:100%;object-fit:contain;background:#000}
+
+
+/* Homepage hero typography update only */
+.hero .eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-weight:600;
+  letter-spacing:2.4px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:800;
+  letter-spacing:-1.4px;
+  line-height:1.08;
+}
+.hero h1 span{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:700;
+  font-style:italic;
+  color:var(--orange)!important;
+}
+.hero p{
+  font-family:'Inter',Arial,sans-serif;
+  font-weight:400;
+}
+@media(max-width:560px){
+  .hero .eyebrow{letter-spacing:1.7px}
+  .hero h1{letter-spacing:-.8px}
+}
 </style>
 </head>
 <body>
@@ -149,7 +217,7 @@ footer .foot p{color:#fff!important;opacity:1}
 <div class="actions"><a class="btn" href="#contact">Start your journey</a></div>
 </div><div class="hero-photo"><img src="https://media.licdn.com/dms/image/v2/C4E22AQEeM6SoAoYE8w/feedshare-shrink_800/feedshare-shrink_800/0/1593059231347?e=2147483647&t=gPecctvPWaGyCwxeJVKkiHbpSCNgHKJx7iNxFy1Ulfg&v=beta" alt="Close street-level view of modern buildings in Doha West Bay, Qatar"></div></div></div>
 <div class="trust"><div class="wrap stats"><div class="stat"><strong>1000+</strong><span>Companies formed*</span></div><div class="stat"><strong>1000+</strong><span>Happy clients*</span></div><div class="stat"><strong>10+</strong><span>Years of experience*</span></div><div class="stat"><strong>50+</strong><span>Business partners*</span></div><div class="stat"><strong>24/7</strong><span>Support*</span></div></div></div>
-<section id="services"><div class="wrap"><div class="section-head"><span class="eyebrow">What we do</span><h2>Business services made simpler</h2><p>Practical support for starting, managing and growing your business in Qatar.</p></div>
+<section id="services"><div class="wrap"><div class="section-head"><span class="eyebrow">What we do</span><h2 class="services-heading">Business services made <span>simpler</span></h2><p>Practical support for starting, managing and growing your business in Qatar.</p></div>
 <div class="cards">
 <article class="service"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Modern office buildings"><div class="service-body"><h3>Company Setup</h3><p>Guidance for WLL companies, branch offices, representative offices and partnership structures.</p></div></article>
 <article class="service"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85" alt="Business documents and planning"><div class="service-body"><h3>PRO Services</h3><p>Support with visa processing, government approvals, document clearing and official procedures.</p></div></article>
@@ -160,6 +228,21 @@ footer .foot p{color:#fff!important;opacity:1}
 <article class="service"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85" alt="Bank account opening documents"><div class="service-body"><h3>Bank Account Opening</h3><p>Assistance with business bank account applications, required documentation and the account-opening process.</p></div></article>
 </div></div></section>
 <section class="about" id="about"><div class="wrap about-grid"><img class="about-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Contemporary professional office interior"><div><span class="eyebrow">About Al Jana</span><div class="company-identity"><div class="company-name">AL JANA Trading &amp; Services</div><div class="company-name-ar" lang="ar" dir="rtl">الجنى للتجارة والخدمات</div></div><h2>Local guidance for your next business move</h2><p>Al Jana Trading & Services helps individuals and businesses navigate company formation and essential business support in Qatar. Our aim is to make each step clearer, more organised and easier to manage.</p><div class="ticks"><div class="tick">Expert guidance</div><div class="tick">Compliance support</div><div class="tick">Clear process</div><div class="tick">Ongoing assistance</div></div></div></div></section>
+
+<section class="public-feature" id="company-video-section" hidden>
+ <div class="wrap">
+  <div class="section-head"><span class="eyebrow">Get to know us</span><h2 id="publicVideoTitle">Discover Al Jana</h2><p id="publicVideoDescription">Learn more about Al Jana Trading & Services.</p></div>
+  <div class="video-frame" id="publicVideoFrame"><div class="video-placeholder">Company video will appear here when added by the administrator.</div></div>
+ </div>
+</section>
+<section class="public-feature" id="new-clients-section" hidden>
+ <div class="wrap">
+  <div class="section-head"><span class="eyebrow">Growing together</span><h2 id="publicClientsTitle">Our New Clients</h2><p>We are pleased to welcome the newest members of the Al Jana family.</p></div>
+  <div class="client-grid" id="publicClientGrid"></div>
+  <div class="client-slider-controls" id="clientSliderControls" hidden aria-label="Company pages"><button type="button" id="clientPrev" disabled>Previous</button><span class="client-slider-count" id="clientPageCount" aria-live="polite">1 / 1</span><button type="button" id="clientNext" disabled>Next</button></div>
+ </div>
+</section>
+
 <section class="process-trust"><div class="process" id="process"><div class="wrap"><div class="section-head"><span class="eyebrow">A clear path forward</span><h2>How we work with you</h2><p>From your first enquiry to the next stage of your business journey.</p></div><div class="steps"><div class="step"><div class="num">01</div><h3>Tell us your plan</h3><p>Share your business goals and the support you need in Qatar.</p></div><div class="step"><div class="num">02</div><h3>Get clear guidance</h3><p>Our team discusses the suitable service path and required next steps.</p></div><div class="step"><div class="num">03</div><h3>Move forward</h3><p>Receive assistance with the process and related business requirements.</p></div></div></div></div><div class="trust-testimonials"><div class="wrap"><div class="section-head"><span class="eyebrow">Client experiences</span><h2>Trusted support, lasting relationships</h2><p>Client testimonials currently displayed on the existing Al Jana website.</p></div><div class="review-stats" id="reviewStats" aria-live="polite"></div><div class="review-slider" aria-label="Customer reviews">
 <div class="review-track" id="reviewTrack"></div>
 <div class="review-controls"><button type="button" id="reviewPrev" aria-label="Previous reviews">‹</button><span id="reviewPage" aria-live="polite">1 / 1</span><button type="button" id="reviewNext" aria-label="Next reviews">›</button></div>
@@ -171,20 +254,68 @@ footer .foot p{color:#fff!important;opacity:1}
 <label>Your rating *</label><div class="star-picker" role="radiogroup" aria-label="Choose a star rating"><button type="button" data-rating="1" aria-label="1 star">★</button><button type="button" data-rating="2" aria-label="2 stars">★</button><button type="button" data-rating="3" aria-label="3 stars">★</button><button type="button" data-rating="4" aria-label="4 stars">★</button><button type="button" data-rating="5" aria-label="5 stars">★</button></div><input type="hidden" id="reviewRating" value="5">
 <label for="reviewNote">Your review (optional)</label><textarea id="reviewNote" maxlength="1000" placeholder="Tell us about your experience"></textarea>
 <button class="btn" type="submit">Submit review</button><div id="reviewFormMessage" role="status" aria-live="polite"></div></form></div>
-<div class="review-admin" id="review-admin" hidden><div class="review-admin-top"><div><h3>Al Jana Staff Review Area</h3><p>Review new submissions and approve them before they appear publicly.</p></div><button type="button" class="staff-logout" id="staffLogout">Log out</button></div><p class="review-admin-note">Browser-local preview: reviews are stored only in this browser and are not shared across visitors or devices.</p><h4 class="review-admin-section-title">Pending reviews</h4><div id="pendingReviews"></div><h4 class="review-admin-section-title">Published reviews</h4><div id="publishedReviews"></div></div></div></div></section>
+<div class="review-admin" id="review-admin" hidden><div class="review-admin-top"><div><h3>Al Jana Admin Dashboard</h3><p>Customer reviews appear automatically after submission. You can delete any review here.</p></div><button type="button" class="staff-logout" id="staffLogout">Log out</button></div><p class="review-admin-note">Reviews are stored in this browser in this prototype. For reviews to be shared across all visitors and devices, a shared cloud database is required.</p><h4 class="review-admin-section-title">All published reviews</h4><div id="pendingReviews" hidden></div><div id="publishedReviews"></div>
+<div class="admin-feature" id="screenPhotoManagement">
+ <h4>Screen Photo Management</h4>
+ <p class="admin-note">Change only the website photos that do not have a separate upload area. Service photos, new-client logos and the company video are managed in their own sections.</p>
+ <div id="screenPhotoItems"></div>
+</div>
+<div class="admin-feature" id="clientManagement">
+ <h4>New Client Management</h4>
+ <p class="admin-note">Add a company name, address and logo. The public homepage displays 12 companies per slider (4 columns on desktop, 2 on mobile), with a maximum of 5 sliders (60 companies).</p>
+ <form id="newClientForm">
+  <div class="admin-form-grid">
+   <div><label for="newClientName">Company name *</label><input id="newClientName" maxlength="100" required placeholder="Enter company name"></div>
+   <div><label for="newClientAddress">Company address *</label><input id="newClientAddress" maxlength="250" required placeholder="Enter company address"></div>
+   <div><label for="newClientMonth">Month joined</label><input id="newClientMonth" type="month"></div>
+  </div>
+  <label for="newClientLogo">Company logo (optional)</label><input id="newClientLogo" type="file" accept="image/*">
+  <button type="submit">Add New Client</button>
+ </form>
+ <div id="adminClientList"></div>
+</div>
+<div class="admin-feature" id="videoManagement">
+ <h4>Company Video Management</h4>
+ <label for="companyVideoFile">Upload company video (MP4, WebM or OGG)</label><input id="companyVideoFile" type="file" accept="video/mp4,video/webm,video/ogg">
+ <label for="companyVideoTitle">Video title</label><input id="companyVideoTitle" maxlength="120" placeholder="Discover Al Jana">
+ <label for="companyVideoDescription">Video description</label><textarea id="companyVideoDescription" maxlength="400" placeholder="A short introduction to our company"></textarea>
+ <button type="button" id="saveVideoSettings">Upload & Save Video</button>
+ <button type="button" class="delete" id="clearVideoSettings">Remove Video</button>
+ <p class="admin-note">Choose a video file from your computer. For this static-site prototype, the video is stored in this browser only; to publish it to every visitor, it must be uploaded to shared hosting/storage.</p>
+</div>
+<div class="admin-feature" id="socialManagement">
+ <h4>Social Media Management</h4>
+ <label for="companyFacebookUrl">Facebook page URL</label><input id="companyFacebookUrl" type="url" placeholder="https://www.facebook.com/yourpage">
+ <label for="companyInstagramUrl">Instagram profile URL</label><input id="companyInstagramUrl" type="url" placeholder="https://www.instagram.com/yourpage/">
+ <button type="button" id="saveSocialSettings">Save Social Media Links</button>
+ <p class="admin-note">Saved links will appear in the public website footer.</p>
+</div>
+<div class="admin-feature" id="serviceManagement">
+ <h4>Services Management</h4>
+ <p class="admin-note">Add services or edit the existing service headings, descriptions and images. Existing services are retained.</p>
+ <form id="newServiceForm">
+  <label for="newServiceHeading">Service heading *</label><input id="newServiceHeading" maxlength="100" required placeholder="Enter service heading">
+  <label for="newServiceDescription">Description *</label><textarea id="newServiceDescription" maxlength="1000" required placeholder="Describe this service"></textarea>
+  <label for="newServiceImage">Upload image (optional)</label><input id="newServiceImage" type="file" accept="image/*">
+  <button type="submit">Add New Service</button>
+ </form>
+ <h4 style="margin-top:20px">Edit Existing Services</h4><div id="adminServiceList"></div>
+</div>
+<p class="admin-note">Prototype storage notice: changes are saved in this browser only. To make admin updates appear automatically to all visitors and on other devices, the website needs a shared cloud data service.</p>
+</div></div></div></section>
 <section class="partners-contact"><div class="partners"><div class="wrap"><div class="section-head"><span class="eyebrow">Trusted network</span><h2>Our clients & partners</h2><p>Names shown on the existing website; confirm current permission to display partner marks before publishing.</p></div><div class="partner-row"><div class="partner">BELIMO</div><div class="partner">MULTIPLEX</div><div class="partner">LENSKART</div><div class="partner">BYJU'S</div><div class="partner">OOREDOO</div><div class="partner">QATAR AIRWAYS</div></div></div></div>
-<div class="contact" id="contact"><div class="wrap contact-grid"><div><span class="eyebrow">Let's talk</span><h2>Begin your success journey</h2><p>Tell us what you are planning. Our team can help you understand the next steps for company formation and business support in Qatar.</p><div class="contact-details"><div class="detail"><b>Call us</b>+974 5093 7423 / 7133 6623<br>+974 7133 2247 / 7000 4575</div><div class="detail"><b>Email</b>info@aljanaqa.com<br>aljanaqa@gmail.com</div><div class="detail"><b>Visit our office</b>Zone 24, Street 950, Building 134, Office 109, Al Muntazah, Doha, Qatar</div><div class="detail"><b>Opening hours</b>Sunday–Thursday: 8:00 AM–5:00 PM<br>Friday: Closed</div></div></div>
+<div class="contact" id="contact"><div class="wrap contact-grid"><div><span class="eyebrow">Let's talk</span><h2>Begin your success journey</h2><p>Tell us what you are planning. Our team can help you understand the next steps for company formation and business support in Qatar.</p><div class="contact-details"><div class="detail"><b>Call us</b>+974 5093 7423 / 7133 6623<br>+974 7133 2247 / 7000 4575</div><div class="detail"><b>Email</b>info@aljanaqa.com<br>aljanaqa@gmail.com</div><div class="detail"><b>Visit our office</b><span id="publicCompanyAddress">Zone 24, Street 950, Building 134, Office 109, Al Muntazah, Doha, Qatar</span></div><div class="detail"><b>Opening hours</b>Sunday–Thursday: 8:00 AM–5:00 PM<br>Friday: Closed</div></div></div>
 <form class="form" onsubmit="sendWhatsApp(event)"><h3>Request a consultation</h3><input id="name" placeholder="Your name" required><input id="phone" placeholder="Phone / WhatsApp" required><input id="email" type="email" placeholder="Email address"><select id="service" required><option value="">Choose a service</option><option>Company Setup</option><option>PRO Services</option><option>Residency Programs</option><option>Advisory & Certificates</option><option>Branding Services</option><option>Business Events</option><option>Bank Account Opening Assistance</option><option>Other enquiry</option></select><textarea id="message" placeholder="How can we help?"></textarea><button class="btn" type="submit">Send enquiry on WhatsApp</button></form></div></div></section>
 </main>
-<footer><div class="wrap foot"><div class="footer-brandline"><p>Trading & Services · Business solutions in Qatar</p><button type="button" class="staff-access-btn" id="staffAccessButton" aria-label="AlJana login" title="AlJana login">▣</button></div><p>© <span id="year"></span> Al Jana Trading & Services. All rights reserved.<br>*Business figures are reproduced from the existing website and should be reconfirmed before launch.</p></div></footer>
+<footer><div class="wrap foot"><div class="footer-brandline"><p>Trading & Services · Business solutions in Qatar</p><button type="button" class="staff-access-btn" id="staffAccessButton" aria-label="AlJana login" title="AlJana login">▣</button></div><div class="public-social" id="publicSocialLinks" hidden></div><p>© <span id="year"></span> Al Jana Trading & Services. All rights reserved.<br>*Business figures are reproduced from the existing website and should be reconfirmed before launch.</p></div></footer>
 <a class="whatsapp" href="https://wa.me/97450937423" target="_blank" rel="noopener">WhatsApp us</a>
 
 <div class="staff-modal-backdrop" id="staffLoginModal" hidden>
   <form class="staff-login-card" id="staffLoginForm" role="dialog" aria-modal="true" aria-labelledby="staffLoginTitle">
     <h3 id="staffLoginTitle">AlJana Login</h3>
-    <p>Enter the Al Jana password to manage customer reviews.</p>
+    <p>Enter the Al Jana client password to manage reviews, website photos, new clients, video, services and social media links.</p>
     <label for="staffPassword">Password</label>
-    <input type="password" id="staffPassword" autocomplete="current-password" required placeholder="Enter staff password">
+    <input type="password" id="staffPassword" autocomplete="current-password" required placeholder="Enter client password">
     <div class="staff-login-actions"><button type="button" class="secondary" id="staffLoginCancel">Cancel</button><button type="submit" class="primary">Log in</button></div>
     <div id="staffLoginMessage" role="status" aria-live="polite"></div>
   </form>
@@ -197,7 +328,7 @@ function sendWhatsApp(e){e.preventDefault();const n=document.getElementById('nam
 // Reviews are stored in this browser only. A shared cloud service is required for cross-device/public synchronization.
 (function(){
  const key='aljana_reviews_preview_v1';
- const STAFF_PASSWORD='Aljana123#';
+ const CLIENT_PASSWORD='Aljana123#123#';
  const seed=[
  {id:'seed1',name:'Reshma Joseph',company:'Client Attestation',rating:5,note:'When I got a job in Qatar, I came to know the importance of certificate attestation. I was stressed about my career. But Al JANA gave me proper and quick support.',status:'approved',seed:true,createdAt:'2026-01-01T00:00:00.000Z'},
  {id:'seed2',name:'Ahmed Al-Sayed',company:'Business Owner',rating:5,note:'Setting up a company in a new country is daunting, but Al JANA made it seamless. Their PRO services are top-notch.',status:'approved',seed:true,createdAt:'2026-01-02T00:00:00.000Z'},
@@ -207,7 +338,7 @@ function sendWhatsApp(e){e.preventDefault();const n=document.getElementById('nam
  const $=id=>document.getElementById(id);
  let data;try{data=JSON.parse(localStorage.getItem(key)||'null')}catch(e){data=null}
  if(!Array.isArray(data))data=seed.slice();
- data=data.map((r,i)=>({...r,id:r.id||('legacy-'+i),rating:Math.max(1,Math.min(5,Number(r.rating)||5)),status:['pending','approved','rejected'].includes(r.status)?r.status:'approved',createdAt:r.createdAt||new Date(i).toISOString()}));
+ data=data.map((r,i)=>({...r,id:r.id||('legacy-'+i),rating:Math.max(1,Math.min(5,Number(r.rating)||5)),status:'approved',createdAt:r.createdAt||new Date(i).toISOString()}));
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){$('reviewFormMessage').textContent='Unable to save this review in this browser. Please check browser storage settings.';return false}};
  const approved=()=>data.filter(x=>x.status==='approved');
  const latest=()=>approved().slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,50);
@@ -218,9 +349,9 @@ function sendWhatsApp(e){e.preventDefault();const n=document.getElementById('nam
  function step(n){const mobile=window.matchMedia('(max-width:700px)').matches,per=mobile?2:6,pages=Math.max(1,Math.ceil(latest().length/per));page=(page+n+pages)%pages;render()}
  $('reviewPrev').addEventListener('click',()=>step(-1));$('reviewNext').addEventListener('click',()=>step(1));window.addEventListener('resize',()=>{page=0;render()});
  let rating=5;document.querySelectorAll('.star-picker button').forEach(b=>b.addEventListener('click',()=>{rating=Number(b.dataset.rating);$('reviewRating').value=rating;document.querySelectorAll('.star-picker button').forEach(x=>x.classList.toggle('active',Number(x.dataset.rating)<=rating))}));document.querySelector('.star-picker button[data-rating="5"]').click();
- $('customerReviewForm').addEventListener('submit',e=>{e.preventDefault();const name=$('reviewName').value.trim();if(!name){$('reviewFormMessage').textContent='Please enter your name.';return;}const newReview={id:'r'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,company:$('reviewCompany').value.trim(),rating:Math.max(1,Math.min(5,Number($('reviewRating').value)||rating||5)),note:$('reviewNote').value.trim(),status:'pending',createdAt:new Date().toISOString()};data.push(newReview);const saved=save();if(saved){e.target.reset();rating=5;document.querySelector('.star-picker button[data-rating="5"]').click();$('reviewFormMessage').textContent='Thank you! Your review has been received and is awaiting approval.';}else{$('reviewFormMessage').textContent='We could not save your review in this browser. Please try again.';}if(staffAuthenticated)renderAdmin();});
+ $('customerReviewForm').addEventListener('submit',e=>{e.preventDefault();const name=$('reviewName').value.trim();if(!name){$('reviewFormMessage').textContent='Please enter your name.';return;}const newReview={id:'r'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,company:$('reviewCompany').value.trim(),rating:Math.max(1,Math.min(5,Number($('reviewRating').value)||rating||5)),note:$('reviewNote').value.trim(),status:'approved',createdAt:new Date().toISOString()};data.push(newReview);const saved=save();if(saved){e.target.reset();rating=5;document.querySelector('.star-picker button[data-rating="5"]').click();$('reviewFormMessage').textContent='Thank you! Your review is now published on the website.';}else{$('reviewFormMessage').textContent='We could not save your review in this browser. Please try again.';}if(staffAuthenticated)renderAdmin();});
  function makeReviewItem(r,showApprove){const el=document.createElement('div');el.className='pending-review';el.innerHTML='<strong>'+escapeHtml(r.name)+'</strong> · '+r.rating+'/5'+(r.company?' · '+escapeHtml(r.company):'')+(r.note?'<p>'+escapeHtml(r.note)+'</p>':'')+'<div class="pending-review-meta">'+new Date(r.createdAt).toLocaleString()+'</div>';if(showApprove){const a=document.createElement('button');a.textContent='Approve & publish';a.className='approve';a.addEventListener('click',()=>{r.status='approved';save();render();renderAdmin()});el.appendChild(a)}const d=document.createElement('button');d.textContent='Delete review';d.className='reject';d.addEventListener('click',()=>{if(!confirm('Permanently delete this review?'))return;data=data.filter(x=>x.id!==r.id);save();render();renderAdmin()});el.appendChild(d);return el}
- function renderAdmin(){if(!staffAuthenticated)return;const pending=data.filter(x=>x.status==='pending').sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));const published=data.filter(x=>x.status==='approved').sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));$('pendingReviews').innerHTML='';$('publishedReviews').innerHTML='';if(!pending.length)$('pendingReviews').innerHTML='<p>No pending reviews.</p>';pending.forEach(r=>$('pendingReviews').appendChild(makeReviewItem(r,true)));if(!published.length)$('publishedReviews').innerHTML='<p>No published reviews.</p>';published.forEach(r=>$('publishedReviews').appendChild(makeReviewItem(r,false)))}
+ function renderAdmin(){if(!staffAuthenticated)return;const published=data.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));$('pendingReviews').innerHTML='';$('publishedReviews').innerHTML='';if(!published.length)$('publishedReviews').innerHTML='<p>No reviews have been submitted yet.</p>';published.forEach(r=>$('publishedReviews').appendChild(makeReviewItem(r,false)))}
  function startIdleLogout(){clearTimeout(idleLogoutTimer);idleLogoutTimer=setTimeout(()=>{if(staffAuthenticated){closeStaff();alert('You have been logged out due to 5 minutes of inactivity.');}},300000)}
  function closeStaff(){clearTimeout(idleLogoutTimer);staffAuthenticated=false;$('review-admin').hidden=true;$('staffLoginModal').hidden=true}
  function openLogin(){$('staffLoginModal').hidden=false;$('staffPassword').value='';$('staffLoginMessage').textContent='';setTimeout(()=>$('staffPassword').focus(),30)}
@@ -228,10 +359,119 @@ function sendWhatsApp(e){e.preventDefault();const n=document.getElementById('nam
  $('staffAccessButton').addEventListener('click',()=>{if(staffAuthenticated){$('review-admin').hidden=false;renderAdmin()}else openLogin()});
  $('staffLoginCancel').addEventListener('click',()=>$('staffLoginModal').hidden=true);
  $('staffLoginModal').addEventListener('click',e=>{if(e.target===$('staffLoginModal'))$('staffLoginModal').hidden=true});
- $('staffLoginForm').addEventListener('submit',e=>{e.preventDefault();if($('staffPassword').value===STAFF_PASSWORD){staffAuthenticated=true;startIdleLogout();$('staffLoginModal').hidden=true;$('review-admin').hidden=false;renderAdmin();$('review-admin').scrollIntoView({behavior:'smooth',block:'start'});}else{$('staffLoginMessage').textContent='Incorrect password. Please try again.';$('staffPassword').select();}});
+ $('staffLoginForm').addEventListener('submit',e=>{e.preventDefault();if($('staffPassword').value===CLIENT_PASSWORD){staffAuthenticated=true;startIdleLogout();$('staffLoginModal').hidden=true;$('review-admin').hidden=false;renderAdmin();$('review-admin').scrollIntoView({behavior:'smooth',block:'start'});}else{$('staffLoginMessage').textContent='Incorrect password. Please try again.';$('staffPassword').select();}});
  ['click','keydown','mousemove','scroll','touchstart'].forEach(evt=>document.addEventListener(evt,()=>{if(staffAuthenticated)startIdleLogout()},{passive:true}));
  $('staffLogout').addEventListener('click',closeStaff);
+
+ // Version F: admin-managed homepage content (browser-local prototype storage).
+ const clientKey='aljana_public_clients_v1', videoKey='aljana_video_settings_v1', socialKey='aljana_social_settings_v1', addressKey='aljana_company_address_v1';
+ let clients=[];try{clients=JSON.parse(localStorage.getItem(clientKey)||'[]')}catch(e){clients=[]}if(!Array.isArray(clients))clients=[];
+ let clientPage=0; const CLIENTS_PER_SLIDE=12, MAX_CLIENT_SLIDES=5, MAX_PUBLIC_CLIENTS=CLIENTS_PER_SLIDE*MAX_CLIENT_SLIDES;
+ let videoSettings={};try{videoSettings=JSON.parse(localStorage.getItem(videoKey)||'{}')||{}}catch(e){videoSettings={}}
+ let socialSettings={};try{socialSettings=JSON.parse(localStorage.getItem(socialKey)||'{}')||{}}catch(e){socialSettings={}}
+ let companyAddress=localStorage.getItem(addressKey)||'Zone 24, Street 950, Building 134, Office 109, Al Muntazah, Doha, Qatar';
+ let uploadedVideoUrl='';
+ function openVideoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('aljana_company_media_v1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('media'))req.result.createObjectStore('media')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+ async function saveVideoBlob(blob){const db=await openVideoDB();return new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').put(blob,'companyVideo');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+ async function loadVideoBlob(){try{const db=await openVideoDB();const blob=await new Promise((resolve,reject)=>{const req=db.transaction('media','readonly').objectStore('media').get('companyVideo');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});db.close();if(blob){uploadedVideoUrl=URL.createObjectURL(blob);renderPublicContent()}}catch(e){console.warn('Local video storage is unavailable',e)}}
+ async function deleteVideoBlob(){try{const db=await openVideoDB();await new Promise((resolve,reject)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').delete('companyVideo');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(e){}}
+ const safeUrl=(v)=>{try{const u=new URL(String(v||''));return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
+ function youtubeEmbed(v){const u=safeUrl(v);if(!u)return '';try{const x=new URL(u);let id='';if(x.hostname.includes('youtu.be'))id=x.pathname.slice(1);else if(x.hostname.includes('youtube.com')){if(x.pathname==='/watch')id=x.searchParams.get('v')||'';else if(x.pathname.startsWith('/embed/'))id=x.pathname.split('/')[2]||'';else if(x.pathname.startsWith('/shorts/'))id=x.pathname.split('/')[2]||'';}return /^[A-Za-z0-9_-]{6,20}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}catch(e){return ''}}
+
+ // Admin-managed services: initialize from the current public service cards, preserving all existing content.
+ const serviceKey='aljana_services_v1';
+ let services=[];
+ try{services=JSON.parse(localStorage.getItem(serviceKey)||'null')}catch(e){services=null}
+ if(!Array.isArray(services)){
+  services=Array.from(document.querySelectorAll('#services .cards .service')).map((card,i)=>({id:'s'+i,heading:card.querySelector('h3')?.textContent.trim()||'Service',description:card.querySelector('p')?.textContent.trim()||'',image:card.querySelector('img')?.getAttribute('src')||'',hidden:false}));
+  try{localStorage.setItem(serviceKey,JSON.stringify(services))}catch(e){}
+ }
+ function renderServices(){
+  const grid=document.querySelector('#services .cards');if(!grid)return;grid.innerHTML='';
+  services.filter(x=>!x.hidden).forEach(s=>{const card=document.createElement('article');card.className='service';if(s.image){const img=document.createElement('img');img.src=s.image;img.alt=s.heading;card.appendChild(img)}const body=document.createElement('div');body.className='service-body';const h=document.createElement('h3');h.textContent=s.heading;const d=document.createElement('p');d.textContent=s.description;body.append(h,d);card.appendChild(body);grid.appendChild(card)});
+  const select=$('service');if(select){const selected=select.value;select.innerHTML='<option value="">Choose a service</option>';services.filter(x=>!x.hidden).forEach(s=>{const o=document.createElement('option');o.textContent=s.heading;o.value=s.heading;select.appendChild(o)});const other=document.createElement('option');other.textContent='Other enquiry';other.value='Other enquiry';select.appendChild(other);select.value=selected}
+ }
+ function persistServices(){try{localStorage.setItem(serviceKey,JSON.stringify(services));renderServices();renderServiceAdmin();return true}catch(e){alert('Could not save services. The browser storage limit may have been reached. Please use a smaller image.');return false}}
+ function renderServiceAdmin(){
+  const box=$('adminServiceList');if(!box)return;box.innerHTML='';
+  services.forEach((svc,index)=>{
+   const row=document.createElement('div');row.className='admin-feature';row.style.marginTop='12px';
+   const heading=document.createElement('label');heading.textContent='Service heading';const h=document.createElement('input');h.value=svc.heading;h.maxLength=100;
+   const descLabel=document.createElement('label');descLabel.textContent='Description';const d=document.createElement('textarea');d.value=svc.description;d.maxLength=1000;
+   const imgLabel=document.createElement('label');imgLabel.textContent='Replace image (optional)';const file=document.createElement('input');file.type='file';file.accept='image/*';
+   const actions=document.createElement('div');const save=document.createElement('button');save.type='button';save.textContent='Save Changes';save.addEventListener('click',()=>{if(!h.value.trim()||!d.value.trim()){alert('Please enter both a heading and description.');return}const apply=image=>{svc.heading=h.value.trim();svc.description=d.value.trim();if(image)svc.image=image;persistServices()};if(file.files[0]){const f=file.files[0];if(!f.type.startsWith('image/')||f.size>900000){alert('Choose an image smaller than 900 KB.');return}const reader=new FileReader();reader.onload=()=>apply(reader.result);reader.readAsDataURL(f)}else apply('')});
+   const toggle=document.createElement('button');toggle.type='button';toggle.textContent=svc.hidden?'Show Service':'Hide Service';toggle.addEventListener('click',()=>{svc.hidden=!svc.hidden;persistServices()});
+   const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Delete';del.addEventListener('click',()=>{if(confirm('Delete service “'+svc.heading+'”?')){services=services.filter(x=>x.id!==svc.id);persistServices()}});
+   actions.append(save,toggle,del);row.append(heading,h,descLabel,d,imgLabel,file,actions);box.appendChild(row);
+  });
+ }
+ $('newServiceForm').addEventListener('submit',e=>{e.preventDefault();const heading=$('newServiceHeading').value.trim(),description=$('newServiceDescription').value.trim(),file=$('newServiceImage').files[0];if(!heading||!description){alert('Please enter a service heading and description.');return}const add=image=>{services.push({id:'s'+Date.now(),heading,description,image:image||'',hidden:false});if(persistServices()){$('newServiceForm').reset()}};if(file){if(!file.type.startsWith('image/')||file.size>900000){alert('Choose an image smaller than 900 KB.');return}const reader=new FileReader();reader.onload=()=>add(reader.result);reader.onerror=()=>alert('Unable to read this image.');reader.readAsDataURL(file)}else add('')});
+ renderServices();
+ const screenPhotoKey='aljana_screen_photos_v1';
+ const screenPhotoTargets=[
+  {id:'hero',label:'Homepage main photo',selector:'.hero-photo img'},
+  {id:'about',label:'About Us photo',selector:'.about-photo'},
+  {id:'logo',label:'Header company logo',selector:'.brand img'}
+ ];
+ const defaultScreenPhotos={};
+ screenPhotoTargets.forEach(item=>{const el=document.querySelector(item.selector);defaultScreenPhotos[item.id]=el?el.getAttribute('src')||'':''});
+ let screenPhotos={};try{screenPhotos=JSON.parse(localStorage.getItem(screenPhotoKey)||'{}')||{}}catch(e){screenPhotos={}}
+ function applyScreenPhotos(){screenPhotoTargets.forEach(item=>{const el=document.querySelector(item.selector);if(el&&screenPhotos[item.id])el.src=screenPhotos[item.id];else if(el&&defaultScreenPhotos[item.id])el.src=defaultScreenPhotos[item.id]})}
+ function renderImageAdmin(){const box=$('screenPhotoItems');if(!box)return;box.innerHTML='';screenPhotoTargets.forEach(item=>{const row=document.createElement('div');row.className='admin-client-row';row.style.flexWrap='wrap';const current=screenPhotos[item.id]||defaultScreenPhotos[item.id];if(current){const preview=document.createElement('img');preview.src=current;preview.alt=item.label;preview.style.width='92px';preview.style.height='62px';row.appendChild(preview)}const label=document.createElement('strong');label.textContent=item.label;label.style.flex='1';row.appendChild(label);const input=document.createElement('input');input.type='file';input.accept='image/*';input.style.maxWidth='230px';input.setAttribute('aria-label','Upload '+item.label);input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return}if(file.size>900000){alert('Please choose an image smaller than 900 KB.');input.value='';return}const reader=new FileReader();reader.onload=()=>{screenPhotos[item.id]=reader.result;try{localStorage.setItem(screenPhotoKey,JSON.stringify(screenPhotos));applyScreenPhotos();renderImageAdmin()}catch(err){alert('The image could not be saved. Please choose a smaller image.')}};reader.onerror=()=>alert('Unable to read this image.');reader.readAsDataURL(file)});row.appendChild(input);const reset=document.createElement('button');reset.type='button';reset.textContent='Restore default';reset.addEventListener('click',()=>{if(!confirm('Restore the original '+item.label.toLowerCase()+'?'))return;delete screenPhotos[item.id];localStorage.setItem(screenPhotoKey,JSON.stringify(screenPhotos));applyScreenPhotos();renderImageAdmin()});row.appendChild(reset);box.appendChild(row)})}
+ applyScreenPhotos();
+ function renderPublicContent(){
+  const videoEmbed=youtubeEmbed(videoSettings.url);
+  const hasVideo=!!uploadedVideoUrl||!!videoEmbed;
+  $('company-video-section').hidden=!hasVideo;
+  if(hasVideo){$('publicVideoTitle').textContent=videoSettings.title||'Discover Al Jana';$('publicVideoDescription').textContent=videoSettings.description||'Learn more about Al Jana Trading & Services.';$('publicVideoFrame').innerHTML=uploadedVideoUrl?'<video controls playsinline preload="metadata" src="'+uploadedVideoUrl+'"></video>':'<iframe src="'+videoEmbed+'" title="Al Jana company video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
+  $('publicCompanyAddress').textContent=companyAddress;
+  const active=clients.filter(c=>!c.hidden).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,MAX_PUBLIC_CLIENTS);
+  const slideCount=Math.max(1,Math.min(MAX_CLIENT_SLIDES,Math.ceil(active.length/CLIENTS_PER_SLIDE)));
+  clientPage=Math.min(clientPage,slideCount-1);
+  $('new-clients-section').hidden=!active.length;
+  $('publicClientsTitle').textContent='Our New Clients – '+new Date().toLocaleString(undefined,{month:'long',year:'numeric'});
+  $('publicClientGrid').innerHTML='';
+  active.slice(clientPage*CLIENTS_PER_SLIDE,(clientPage+1)*CLIENTS_PER_SLIDE).forEach(c=>{const el=document.createElement('article');el.className='public-client';if(c.logo){const img=document.createElement('img');img.src=c.logo;img.alt=c.name+' logo';el.appendChild(img)}const name=document.createElement('strong');name.textContent=c.name;el.appendChild(name);if(c.address){const address=document.createElement('span');address.className='admin-note';address.textContent=c.address;el.appendChild(address)}$('publicClientGrid').appendChild(el)});
+  const controls=$('clientSliderControls');controls.hidden=slideCount<=1;$('clientPageCount').textContent=(clientPage+1)+' / '+slideCount;$('clientPrev').disabled=clientPage===0;$('clientNext').disabled=clientPage>=slideCount-1;
+  const links=$('publicSocialLinks');links.innerHTML='';[['Facebook',socialSettings.facebook,'facebook'],['Instagram',socialSettings.instagram,'instagram']].forEach(([label,url,kind])=>{const href=safeUrl(url);if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';const icon=document.createElement('span');icon.className='social-icon '+kind;if(kind==='facebook'){icon.textContent='f'}else{icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.7" r=".8" fill="#fff" stroke="none"/></svg>'}a.appendChild(icon);const text=document.createElement('span');text.textContent=label;a.appendChild(text);links.appendChild(a)}});links.hidden=!links.children.length;
+ }
+ function renderClientAdmin(){
+  const box=$('adminClientList');if(!box)return;box.innerHTML='';
+  if(!clients.length){box.innerHTML='<p class="admin-note">No new clients have been added yet.</p>';return}
+  clients.slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).forEach(c=>{const row=document.createElement('div');row.className='admin-client-row';if(c.logo){const img=document.createElement('img');img.src=c.logo;img.alt='';row.appendChild(img)}const meta=document.createElement('div');meta.className='client-meta';const strong=document.createElement('strong');strong.textContent=c.name;const small=document.createElement('div');small.className='admin-note';small.textContent=[c.address||'Address not provided',c.month||''].filter(Boolean).join(' · ');meta.append(strong,small);row.appendChild(meta);const toggle=document.createElement('button');toggle.textContent=c.hidden?'Show':'Hide';toggle.addEventListener('click',()=>{c.hidden=!c.hidden;localStorage.setItem(clientKey,JSON.stringify(clients));renderClientAdmin();renderPublicContent()});row.appendChild(toggle);const del=document.createElement('button');del.textContent='Delete';del.className='delete';del.addEventListener('click',()=>{if(confirm('Delete '+c.name+' from the client list?')){clients=clients.filter(x=>x.id!==c.id);localStorage.setItem(clientKey,JSON.stringify(clients));renderClientAdmin();renderPublicContent()}});row.appendChild(del);box.appendChild(row)});
+ }
+ $('newClientMonth').value=new Date().toISOString().slice(0,7);
+ $('clientPrev').addEventListener('click',()=>{if(clientPage>0){clientPage--;renderPublicContent()}});
+ $('clientNext').addEventListener('click',()=>{const total=Math.min(MAX_CLIENT_SLIDES,Math.ceil(clients.filter(c=>!c.hidden).length/CLIENTS_PER_SLIDE));if(clientPage<total-1){clientPage++;renderPublicContent()}});
+ $('newClientForm').addEventListener('submit',e=>{e.preventDefault();const name=$('newClientName').value.trim();const address=$('newClientAddress').value.trim();if(!name||!address){alert('Please enter both the company name and company address.');return}const file=$('newClientLogo').files[0];const add=logo=>{clients.push({id:'c'+Date.now(),name,address,logo:logo||'',month:$('newClientMonth').value,createdAt:new Date().toISOString(),hidden:false});try{localStorage.setItem(clientKey,JSON.stringify(clients));$('newClientForm').reset();$('newClientMonth').value=new Date().toISOString().slice(0,7);renderClientAdmin();renderPublicContent()}catch(err){alert('Could not save this logo or client. The browser storage limit may have been reached. Please use a smaller logo image.')}};if(file){if(!file.type.startsWith('image/')){alert('Please choose an image file for the logo.');return}if(file.size>900000){alert('Please use a logo image smaller than 900 KB.');return}const reader=new FileReader();reader.onload=()=>add(reader.result);reader.onerror=()=>alert('Unable to read this logo file.');reader.readAsDataURL(file)}else add('')});
+ $('saveVideoSettings').addEventListener('click',async()=>{const file=$('companyVideoFile').files[0];if(!file){alert('Please choose a video file first.');return}if(!file.type.startsWith('video/')){alert('Please select a valid video file.');return}if(file.size>150*1024*1024){alert('Please choose a video smaller than 150 MB.');return}try{await saveVideoBlob(file);if(uploadedVideoUrl)URL.revokeObjectURL(uploadedVideoUrl);uploadedVideoUrl=URL.createObjectURL(file);videoSettings={title:$('companyVideoTitle').value.trim(),description:$('companyVideoDescription').value.trim()};localStorage.setItem(videoKey,JSON.stringify(videoSettings));renderPublicContent();alert('Video saved in this browser. It will not automatically appear on other visitors’ devices until shared hosting is connected.')}catch(err){alert('The video could not be saved in this browser. Please try a smaller video or another browser.')}});
+ $('clearVideoSettings').addEventListener('click',async()=>{if(confirm('Remove the company video from this browser and homepage?')){videoSettings={};localStorage.removeItem(videoKey);await deleteVideoBlob();if(uploadedVideoUrl)URL.revokeObjectURL(uploadedVideoUrl);uploadedVideoUrl='';$('companyVideoFile').value='';$('companyVideoTitle').value='';$('companyVideoDescription').value='';renderPublicContent()}});
+ $('saveSocialSettings').addEventListener('click',()=>{const facebook=$('companyFacebookUrl').value.trim(),instagram=$('companyInstagramUrl').value.trim();if((facebook&&!safeUrl(facebook))||(instagram&&!safeUrl(instagram))){alert('Please enter valid Facebook and Instagram links starting with https://');return}socialSettings={facebook,instagram};localStorage.setItem(socialKey,JSON.stringify(socialSettings));renderPublicContent();alert('Social media links saved in this browser.')});
+ $('staffAccessButton').addEventListener('click',()=>{if(staffAuthenticated){renderClientAdmin();renderServiceAdmin();renderImageAdmin();$('companyVideoTitle').value=videoSettings.title||'';$('companyVideoDescription').value=videoSettings.description||'';$('companyFacebookUrl').value=socialSettings.facebook||'';$('companyInstagramUrl').value=socialSettings.instagram||''}});
+ $('staffLoginForm').addEventListener('submit',()=>{setTimeout(()=>{if(staffAuthenticated){renderClientAdmin();renderServiceAdmin();renderImageAdmin();$('companyVideoTitle').value=videoSettings.title||'';$('companyVideoDescription').value=videoSettings.description||'';$('companyFacebookUrl').value=socialSettings.facebook||'';$('companyInstagramUrl').value=socialSettings.instagram||''}},0)});
+ renderPublicContent();
+ loadVideoBlob();
+
  render();
+})();
+</script>
+
+<script>
+// Secret homepage admin shortcut: Ctrl + Shift + M. The discreet button hides after 10 minutes of inactivity.
+(function(){
+ const button=document.getElementById('staffAccessButton');
+ const home=document.getElementById('home');
+ if(!button||!home)return;
+ let hideTimer=null;
+ let revealed=false;
+ function onHome(){const r=home.getBoundingClientRect();return r.top<=120&&r.bottom>120;}
+ function hide(){revealed=false;button.style.display='none';clearTimeout(hideTimer);hideTimer=null;}
+ function arm(){clearTimeout(hideTimer);hideTimer=setTimeout(hide,10*60*1000);}
+ function reveal(){if(!onHome())return;revealed=true;button.style.display='block';arm();}
+ document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='m'){e.preventDefault();if(revealed){hide();}else{reveal();}return;}if(revealed){arm();}});
+ ['pointerdown','mousemove','scroll','touchstart'].forEach(function(type){document.addEventListener(type,function(){if(!revealed)return;if(!onHome()){hide();return;}arm();},{passive:true});});
+ window.addEventListener('scroll',function(){if(revealed&&!onHome())hide();},{passive:true});
+ button.addEventListener('click',function(){arm();});
 })();
 </script>
 </body></html>
