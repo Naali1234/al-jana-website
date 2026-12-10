@@ -9,11 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "aljana-db"
-database_id = "13b1bb18-8fdb-4270-8e10-106290ad800e"
-
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "aljana-media"
+database_id = "PASTE-YOUR-D1-DATABASE-ID-HERE"
 
 [observability]
 enabled = true
