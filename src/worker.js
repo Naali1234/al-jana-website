@@ -18,7 +18,8 @@ function init(env) {
       env.DB.prepare('CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT, company TEXT, rating INTEGER, note TEXT, created TEXT, seed INTEGER DEFAULT 0)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS attempts (ip TEXT, kind TEXT, t INTEGER)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
-      env.DB.prepare('CREATE TABLE IF NOT EXISTS media (k TEXT PRIMARY KEY, type TEXT, data TEXT NOT NULL)')
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS media (k TEXT PRIMARY KEY, type TEXT, data TEXT NOT NULL)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS vchunks (vid TEXT, n INTEGER, data TEXT NOT NULL, PRIMARY KEY (vid, n))')
     ]);
     if (!(await env.DB.prepare("SELECT v FROM meta WHERE k='seeded'").first())) {
       await env.DB.batch([
@@ -106,12 +107,40 @@ async function media(req, env, key) {
   return new Response(unb64(row.data), { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
 }
 
+const CH = 262144, VKEY = 'aljana_video_file_v1';
+
+async function videoChunk(req, env, id, n) {
+  const len = Number(req.headers.get('content-length') || 0);
+  if (!len || len > CH) return json({ error: 'chunk too large' }, 413);
+  const buf = await req.arrayBuffer();
+  if (!buf.byteLength || buf.byteLength > CH) return json({ error: 'chunk too large' }, 413);
+  await env.DB.prepare('INSERT OR REPLACE INTO vchunks (vid,n,data) VALUES (?,?,?)').bind(id, n, b64(buf)).run();
+  return json({ ok: true });
+}
+
+async function video(req, env, id) {
+  const rec = await env.DB.prepare('SELECT v FROM kv WHERE k=?').bind(VKEY).first();
+  let m = null; try { m = rec && JSON.parse(rec.v); } catch (e) {}
+  if (!m || m.id !== id) return new Response('Not found', { status: 404 });
+  const size = Number(m.size);
+  const rg = (req.headers.get('range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  let start = 0, end = size - 1;
+  if (rg) { if (rg[1] === '') start = Math.max(0, size - Number(rg[2])); else { start = Number(rg[1]); if (rg[2] !== '') end = Math.min(end, Number(rg[2])); } }
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+  const n = Math.floor(start / CH); end = Math.min(end, (n + 1) * CH - 1);
+  const row = await env.DB.prepare('SELECT data FROM vchunks WHERE vid=? AND n=?').bind(id, n).first();
+  if (!row) return new Response('Not found', { status: 404 });
+  const bytes = unb64(row.data).subarray(start - n * CH, end - n * CH + 1);
+  return new Response(bytes, { status: 206, headers: { 'content-type': m.type || 'video/mp4', 'content-range': `bytes ${start}-${end}/${size}`, 'accept-ranges': 'bytes', 'content-length': String(end - start + 1), 'cache-control': 'public, max-age=3600', 'x-content-type-options': 'nosniff' } });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname;
     if (!p.startsWith('/api/') && !p.startsWith('/media/')) return env.ASSETS.fetch(req);
     try {
       await init(env);
+      if (/^\/media\/video\/[0-9a-f-]{36}$/.test(p) && req.method === 'GET') return video(req, env, p.slice(13));
       if (p.startsWith('/media/') && req.method === 'GET') return media(req, env, decodeURIComponent(p.slice(7)));
       if (p === '/api/content' && req.method === 'GET') return content(env);
       if (p === '/api/reviews' && req.method === 'POST') return addReview(req, env);
@@ -122,15 +151,17 @@ export default {
         if ((origin && origin !== url.origin) || !(await isAdmin(req, env))) return json({ error: 'unauthorized' }, 401);
         if (p === '/api/admin/upload' && req.method === 'POST') return upload(req, env);
         let m;
+        if ((m = p.match(/^\/api\/admin\/video\/([0-9a-f-]{36})\/(\d{1,3})$/)) && req.method === 'POST' && Number(m[2]) < 200) return videoChunk(req, env, m[1], Number(m[2]));
         if ((m = p.match(/^\/api\/admin\/kv\/([A-Za-z0-9_]+)$/)) && KEYS.has(m[1])) {
           if (req.method === 'PUT') {
             let b; try { b = await req.json(); } catch (e) { return json({ error: 'bad request' }, 400); }
             const v = String(b.value ?? '');
             if (v.length > 400000 || /data:(image|video)\//.test(v)) return json({ error: 'value not allowed' }, 400);
             await env.DB.prepare('INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(m[1], v).run();
+            if (m[1] === VKEY) { let o = null; try { o = JSON.parse(v); } catch (e) {} await env.DB.prepare('DELETE FROM vchunks WHERE vid<>?').bind(o && o.id ? o.id : '').run(); }
             return json({ ok: true });
           }
-          if (req.method === 'DELETE') { await env.DB.prepare('DELETE FROM kv WHERE k=?').bind(m[1]).run(); return json({ ok: true }); }
+          if (req.method === 'DELETE') { await env.DB.prepare('DELETE FROM kv WHERE k=?').bind(m[1]).run(); if (m[1] === VKEY) await env.DB.prepare('DELETE FROM vchunks').run(); return json({ ok: true }); }
         }
         if ((m = p.match(/^\/api\/admin\/reviews\/([A-Za-z0-9-]+)$/)) && req.method === 'DELETE') {
           await env.DB.prepare('DELETE FROM reviews WHERE id=?').bind(m[1]).run(); return json({ ok: true });
