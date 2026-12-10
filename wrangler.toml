@@ -1,0 +1,16 @@
+name = "al-jana-website"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aljana-database"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "aljana-media"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
