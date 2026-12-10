@@ -17,7 +17,8 @@ function init(env) {
       env.DB.prepare('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, name TEXT, company TEXT, rating INTEGER, note TEXT, created TEXT, seed INTEGER DEFAULT 0)'),
       env.DB.prepare('CREATE TABLE IF NOT EXISTS attempts (ip TEXT, kind TEXT, t INTEGER)'),
-      env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)')
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)'),
+      env.DB.prepare('CREATE TABLE IF NOT EXISTS media (k TEXT PRIMARY KEY, type TEXT, data TEXT NOT NULL)')
     ]);
     if (!(await env.DB.prepare("SELECT v FROM meta WHERE k='seeded'").first())) {
       await env.DB.batch([
@@ -82,32 +83,27 @@ async function addReview(req, env) {
   return json({ ok: true });
 }
 
+const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+const unb64 = t => { const s = atob(t), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+
 async function upload(req, env) {
   const type = (req.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-  const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' }[type];
+  const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' }[type];
   if (!ext) return json({ error: 'file type not allowed' }, 415);
-  const video = type.startsWith('video/'), len = Number(req.headers.get('content-length') || 0);
-  if (!len || len > (video ? 95 * 1048576 : 1572864)) return json({ error: 'file too large' }, 413);
-  const key = `${video ? 'video' : 'image'}/${crypto.randomUUID()}.${ext}`;
-  await env.MEDIA.put(key, req.body, { httpMetadata: { contentType: type } });
+  const len = Number(req.headers.get('content-length') || 0);
+  if (!len || len > 400000) return json({ error: 'file too large' }, 413);
+  const buf = await req.arrayBuffer();
+  if (!buf.byteLength || buf.byteLength > 400000) return json({ error: 'file too large' }, 413);
+  const key = `image/${crypto.randomUUID()}.${ext}`;
+  await env.DB.prepare('INSERT INTO media (k,type,data) VALUES (?,?,?)').bind(key, type, b64(buf)).run();
   return json({ url: '/media/' + key });
 }
 
 async function media(req, env, key) {
-  if (!/^(image|video)\/[A-Za-z0-9._-]+$/.test(key)) return new Response('Not found', { status: 404 });
-  const obj = await env.MEDIA.get(key, { range: req.headers });
-  if (!obj) return new Response('Not found', { status: 404 });
-  const h = new Headers(); obj.writeHttpMetadata(h);
-  h.set('etag', obj.httpEtag); h.set('accept-ranges', 'bytes'); h.set('x-content-type-options', 'nosniff');
-  h.set('cache-control', 'public, max-age=31536000, immutable');
-  let status = 200;
-  if (obj.range && req.headers.get('range')) {
-    const r = obj.range; let start = 0, end = obj.size - 1;
-    if (r.suffix !== undefined) start = Math.max(0, obj.size - r.suffix);
-    else { start = r.offset ?? 0; if (r.length !== undefined) end = Math.min(obj.size - 1, start + r.length - 1); }
-    h.set('content-range', `bytes ${start}-${end}/${obj.size}`); h.set('content-length', String(end - start + 1)); status = 206;
-  } else h.set('content-length', String(obj.size));
-  return new Response(obj.body, { status, headers: h });
+  if (!/^image\/[A-Za-z0-9._-]+$/.test(key)) return new Response('Not found', { status: 404 });
+  const row = await env.DB.prepare('SELECT type,data FROM media WHERE k=?').bind(key).first();
+  if (!row) return new Response('Not found', { status: 404 });
+  return new Response(unb64(row.data), { headers: { 'content-type': row.type, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } });
 }
 
 export default {
